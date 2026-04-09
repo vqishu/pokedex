@@ -19,20 +19,28 @@ export const Navbar = () => {
             <span className="font-bold text-xl text-slate-900 dark:text-white">Pokédex</span>
           </Link>
           
-          <div className="flex items-center space-x-4">
-            <Link to="/pokeballs" className="hidden sm:block text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium transition-colors">
+          <div className="flex items-center space-x-1 sm:space-x-4">
+            <Link to="/pokeballs" className="hidden lg:block text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-semibold transition-colors">
               Pokéballs
             </Link>
-            <Link to="/favorites" className="hidden sm:flex text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium transition-colors items-center gap-1">
-              <Heart className="w-4 h-4" /> Favorites
+            <Link to="/seasons" className="hidden lg:block text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-semibold transition-colors">
+              Seasons
             </Link>
-            <Link to="/compare" className="hidden sm:block text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium transition-colors">
+            <Link to="/compare" className="hidden sm:block text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-semibold transition-colors">
               Compare
             </Link>
+            <Link to="/game" className="hidden sm:block text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-semibold transition-colors text-red-500 dark:text-red-400">
+              Game
+            </Link>
+            <Link to="/favorites" className="hidden sm:flex text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-semibold transition-colors items-center gap-1">
+              <Heart className="w-4 h-4" />
+            </Link>
             
+            <div className="w-[1px] h-6 bg-slate-200 dark:bg-slate-800 mx-2 hidden sm:block" />
+
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500"
+              className="p-2 ml-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
               aria-label="Toggle Dark Mode"
             >
               {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}

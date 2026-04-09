@@ -3,8 +3,9 @@ import { PokemonCard } from '../components/PokemonCard';
 import { SearchBar } from '../components/SearchBar';
 import { getAllPokemonList, getAllTypes } from '../services/pokeApi';
 import { legendaryPokemon, mythicalPokemon } from '../data/legendaries';
-import { Loader2 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Loader2, Sparkles, Filter, Ghost } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { cn } from '../utils/cn';
 
 export const Home = () => {
   const [allPokemon, setAllPokemon] = useState<any[]>([]); // ALL 1000+
@@ -123,70 +124,115 @@ export const Home = () => {
   return (
     <motion.div 
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen"
+      className="pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen"
     >
-      <div className="text-center mb-8">
-        <h1 className="text-4xl font-extrabold text-slate-900 dark:text-white mb-4">
-          Pokédex Explorer
-        </h1>
-        <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-          Search and filter all Pokémon from every generation. Catch'em all!
-        </p>
+      <div className="text-center mb-16 relative">
+        <motion.div 
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="absolute -top-10 left-1/2 -translate-x-1/2 text-primary/10 font-black text-9xl italic z-0 whitespace-nowrap select-none"
+        >
+            TRAINER CENTRAL
+        </motion.div>
+        
+        <div className="relative z-10">
+          <div className="flex items-center justify-center gap-2 mb-4">
+               <Sparkles className="w-6 h-6 text-primary" />
+               <h1 className="text-6xl font-black text-foreground tracking-tighter uppercase italic">
+                 Poké<span className="text-primary">dex</span> Explorer
+               </h1>
+          </div>
+          <p className="text-muted-foreground max-w-2xl mx-auto text-lg font-medium italic">
+            "Your journey to become a Pokémon Master begins here. Search, learn, and catch them all!"
+          </p>
+        </div>
       </div>
 
-      <div className="mb-8 flex flex-col items-center">
+      <div className="mb-12 flex flex-col items-center">
          <SearchBar 
             searchTerm={searchTerm} setSearchTerm={setSearchTerm}
             selectedType={selectedType} setSelectedType={setSelectedType}
             selectedGen={selectedGen} setSelectedGen={setSelectedGen}
             types={types}
          />
-         <div className="flex gap-4 sm:mt-[-1rem]">
+         
+         <div className="flex flex-wrap items-center justify-center gap-3 sm:-mt-4">
              <button
                onClick={() => setSelectedClass('')}
-               className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${selectedClass === '' ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900' : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}`}
-             >All</button>
+               className={cn(
+                   "px-6 py-2 rounded-2xl text-xs font-black uppercase tracking-widest transition-all",
+                   selectedClass === '' ? "bg-foreground text-background shadow-xl" : "bg-card text-muted-foreground border border-border hover:text-foreground"
+               )}
+             >All Base</button>
+             <div className="w-[1px] h-4 bg-border hidden sm:block mx-1" />
              <button
                onClick={() => setSelectedClass('legendary')}
-               className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${selectedClass === 'legendary' ? 'bg-yellow-500 text-white shadow-lg shadow-yellow-500/30' : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400 hover:bg-slate-300 dark:hover:bg-slate-700'}`}
+               className={cn(
+                   "px-6 py-2 rounded-2xl text-xs font-black uppercase tracking-widest transition-all",
+                   selectedClass === 'legendary' ? "bg-yellow-500 text-white shadow-xl shadow-yellow-500/30" : "bg-card text-muted-foreground border border-border hover:text-yellow-600"
+               )}
              >Legendary</button>
              <button
                onClick={() => setSelectedClass('mythical')}
-               className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${selectedClass === 'mythical' ? 'bg-pink-500 text-white shadow-lg shadow-pink-500/30' : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400 hover:bg-slate-300 dark:hover:bg-slate-700'}`}
+               className={cn(
+                   "px-6 py-2 rounded-2xl text-xs font-black uppercase tracking-widest transition-all",
+                   selectedClass === 'mythical' ? "bg-pink-500 text-white shadow-xl shadow-pink-500/30" : "bg-card text-muted-foreground border border-border hover:text-pink-600"
+               )}
              >Mythical</button>
          </div>
       </div>
 
-      {loading && page === 1 ? (
-        <div className="flex justify-center items-center h-64">
-           <Loader2 className="w-10 h-10 animate-spin text-red-500" />
-        </div>
-      ) : (
-        <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {displayedList.map((p, index) => {
-              const isLast = index === displayedList.length - 1;
-              return (
-                <div key={p.name} ref={isLast ? lastElementRef : null}>
-                  <PokemonCard name={p.name} url={p.url} />
+      <AnimatePresence mode="wait">
+        {loading && page === 1 ? (
+          <motion.div 
+            key="loading"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="flex flex-col justify-center items-center h-96 opacity-50"
+          >
+             <Loader2 className="w-16 h-16 animate-spin text-primary mb-4" />
+             <p className="font-black uppercase tracking-[0.3em] text-xs text-muted-foreground">Syncing with PokeAPI...</p>
+          </motion.div>
+        ) : (
+          <motion.div 
+            key="results"
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            className="w-full"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+              {displayedList.map((p, index) => {
+                const isLast = index === displayedList.length - 1;
+                return (
+                  <div key={p.name} ref={isLast ? lastElementRef : null}>
+                    <PokemonCard name={p.name} url={p.url} />
+                  </div>
+                )
+              })}
+            </div>
+            
+            {displayedList.length === 0 && !loading && (
+              <div className="text-center py-32 flex flex-col items-center">
+                <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-6">
+                    <Ghost className="w-10 h-10 text-muted-foreground/30" />
                 </div>
-              )
-            })}
-          </div>
-          
-          {displayedList.length === 0 && !loading && (
-            <div className="text-center py-20 text-slate-500 dark:text-slate-400 text-xl font-medium">
-              No Pokémon found matching your criteria.
-            </div>
-          )}
+                <h3 className="text-3xl font-black text-foreground uppercase italic tracking-tighter">No Specimens Found</h3>
+                <p className="text-muted-foreground mt-2 font-medium">Try adjusting your sensors (filters) to find what you're looking for.</p>
+                <button 
+                  onClick={() => { setSearchTerm(''); setSelectedType(''); setSelectedGen(''); setSelectedClass(''); }}
+                  className="mt-8 px-8 py-3 bg-primary text-primary-foreground rounded-xl font-black uppercase tracking-widest text-xs shadow-lg shadow-primary/30 hover:scale-110 transition-transform"
+                >
+                    Reset All Filters
+                </button>
+              </div>
+            )}
 
-          {loading && page > 1 && (
-            <div className="flex justify-center py-8">
-              <Loader2 className="w-8 h-8 animate-spin text-slate-400" />
-            </div>
-          )}
-        </>
-      )}
+            {loading && page > 1 && (
+              <div className="flex justify-center py-16">
+                <Loader2 className="w-10 h-10 animate-spin text-primary" />
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 };

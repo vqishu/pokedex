@@ -10,7 +10,7 @@
     "id": 2,
     "name": "Great Ball",
     "type": "Standard",
-    "effect": "A good, high-performance Poké Ball that provides a higher Pokémon catch rate than a standard Poké Ball.",
+    "effect": "A high-performance Poké Ball that provides a higher Pokémon catch rate than a standard Poké Ball.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png"
   },
   {
@@ -38,14 +38,105 @@
     "id": 6,
     "name": "Quick Ball",
     "type": "Special",
-    "effect": "A somewhat different Poké Ball that has a more successful catch rate if used at the start of a wild encounter.",
+    "effect": "A Poké Ball that provides a higher success rate if used at the start of a wild encounter.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/quick-ball.png"
   },
   {
     "id": 7,
     "name": "Dusk Ball",
     "type": "Special",
-    "effect": "A somewhat different Poké Ball that makes it easier to catch wild Pokémon at night or in dark places like caves.",
+    "effect": "A Poké Ball that makes it easier to catch wild Pokémon at night or in dark places like caves.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dusk-ball.png"
+  },
+  {
+    "id": 8,
+    "name": "Safari Ball",
+    "type": "Special",
+    "effect": "A special Poké Ball that is used only in the Great Marsh and the Safari Zone.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/safari-ball.png"
+  },
+  {
+    "id": 9,
+    "name": "Net Ball",
+    "type": "Special",
+    "effect": "A Poké Ball that is somewhat different: it works especially well on Water- and Bug-type Pokémon.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/net-ball.png"
+  },
+  {
+    "id": 10,
+    "name": "Dive Ball",
+    "type": "Special",
+    "effect": "A Poké Ball that works especially well on Pokémon that live underwater.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dive-ball.png"
+  },
+  {
+    "id": 11,
+    "name": "Luxury Ball",
+    "type": "Special",
+    "effect": "A comfortable Poké Ball that makes a wild Pokémon quickly grow friendlier after being caught.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/luxury-ball.png"
+  },
+  {
+    "id": 12,
+    "name": "Heal Ball",
+    "type": "Special",
+    "effect": "A remedial Poké Ball that restores the HP of a Pokémon and eliminates any status conditions.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/heal-ball.png"
+  },
+  {
+    "id": 13,
+    "name": "Repeat Ball",
+    "type": "Special",
+    "effect": "A Poké Ball that works especially well on Pokémon types that have been caught before.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/repeat-ball.png"
+  },
+  {
+    "id": 14,
+    "name": "Timer Ball",
+    "type": "Special",
+    "effect": "A Poké Ball that becomes more effective the more turns are taken in battle.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/timer-ball.png"
+  },
+  {
+    "id": 15,
+    "name": "Nest Ball",
+    "type": "Special",
+    "effect": "A Poké Ball that works especially well on weaker Pokémon in the wild.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/nest-ball.png"
+  },
+  {
+    "id": 16,
+    "name": "Heavy Ball",
+    "type": "Apricorn",
+    "effect": "A Poké Ball that is better for catching very heavy Pokémon.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/heavy-ball.png"
+  },
+  {
+    "id": 17,
+    "name": "Love Ball",
+    "type": "Apricorn",
+    "effect": "A Poké Ball that works best on Pokémon of the opposite gender items.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/love-ball.png"
+  },
+  {
+    "id": 18,
+    "name": "Moon Ball",
+    "type": "Apricorn",
+    "effect": "A Poké Ball for catching Pokémon that evolve using the Moon Stone.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/moon-ball.png"
+  },
+  {
+    "id": 19,
+    "name": "Friend Ball",
+    "type": "Apricorn",
+    "effect": "A Poké Ball that makes a Pokémon more friendly when it is caught.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/friend-ball.png"
+  },
+  {
+    "id": 20,
+    "name": "Cherish Ball",
+    "type": "Event",
+    "effect": "A quite rare Poké Ball that has been crafted in order to commemorate a special occasion of some sort.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/cherish-ball.png"
   }
 ]

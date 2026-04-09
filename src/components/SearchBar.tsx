@@ -22,15 +22,15 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     <div className="flex flex-col sm:flex-row gap-4 w-full max-w-4xl mx-auto mb-8">
       <div className="relative flex-1">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
-          <Search className="h-5 w-5 text-slate-400" />
+          <Search className="h-5 w-5 text-muted-foreground" />
         </div>
         <input
           type="text"
           className={cn(
-            "block w-full pl-10 pr-3 py-3 border border-slate-200 dark:border-slate-700/50 rounded-xl leading-5",
-            "bg-white/70 dark:bg-slate-800/70 backdrop-blur-md shadow-sm",
-            "placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 sm:text-sm transition-colors",
-            "text-slate-900 dark:text-white"
+            "block w-full pl-10 pr-3 py-3 border border-border rounded-xl leading-5",
+            "bg-card/70 backdrop-blur-md shadow-sm",
+            "placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary sm:text-sm transition-colors",
+            "text-foreground"
           )}
           placeholder="Search Pokémon... (try Pikachu)"
           value={searchTerm}
@@ -40,14 +40,14 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
       <div className="relative w-full sm:w-48">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
-          <Layers className="h-5 w-5 text-slate-400" />
+          <Layers className="h-5 w-5 text-muted-foreground" />
         </div>
         <select
           className={cn(
-            "block w-full pl-10 pr-10 py-3 border border-slate-200 dark:border-slate-700/50 rounded-xl leading-5 appearance-none",
-            "bg-white/70 dark:bg-slate-800/70 backdrop-blur-md shadow-sm",
-            "focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 sm:text-sm transition-colors cursor-pointer",
-            "text-slate-900 dark:text-white"
+            "block w-full pl-10 pr-10 py-3 border border-border rounded-xl leading-5 appearance-none",
+            "bg-card/70 backdrop-blur-md shadow-sm",
+            "focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary sm:text-sm transition-colors cursor-pointer",
+            "text-foreground"
           )}
           value={selectedGen}
           onChange={(e) => setSelectedGen(e.target.value)}
@@ -64,20 +64,20 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           <option value="Gen 9">Gen 9</option>
         </select>
         <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none z-10">
-          <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+          <svg className="w-4 h-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
         </div>
       </div>
 
       <div className="relative w-full sm:w-48">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
-          <Filter className="h-5 w-5 text-slate-400" />
+          <Filter className="h-5 w-5 text-muted-foreground" />
         </div>
         <select
           className={cn(
-            "block w-full pl-10 pr-10 py-3 border border-slate-200 dark:border-slate-700/50 rounded-xl leading-5 appearance-none",
-            "bg-white/70 dark:bg-slate-800/70 backdrop-blur-md shadow-sm",
-            "focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 sm:text-sm transition-colors cursor-pointer",
-            "text-slate-900 dark:text-white capitalize"
+            "block w-full pl-10 pr-10 py-3 border border-border rounded-xl leading-5 appearance-none",
+            "bg-card/70 backdrop-blur-md shadow-sm",
+            "focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary sm:text-sm transition-colors cursor-pointer",
+            "text-foreground capitalize"
           )}
           value={selectedType}
           onChange={(e) => setSelectedType(e.target.value)}
@@ -88,7 +88,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           ))}
         </select>
         <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none z-10">
-          <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+          <svg className="w-4 h-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
         </div>
       </div>
     </div>

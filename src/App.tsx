@@ -6,6 +6,8 @@ import { PokemonDetail } from './pages/PokemonDetail';
 import { Pokeballs } from './pages/Pokeballs';
 import { Favorites } from './pages/Favorites';
 import { Compare } from './pages/Compare';
+import { SeasonsLeagues } from './pages/SeasonsLeagues';
+import { PokemonGame } from './pages/PokemonGame';
 import { ThemeProvider } from './context/ThemeContext';
 import { FavoritesProvider } from './context/FavoritesContext';
 import { AnimatePresence } from 'framer-motion';
@@ -32,6 +34,8 @@ function App() {
                     <Route path="/pokeballs" element={<Pokeballs />} />
                     <Route path="/favorites" element={<Favorites />} />
                     <Route path="/compare" element={<Compare />} />
+                    <Route path="/seasons" element={<SeasonsLeagues />} />
+                    <Route path="/game" element={<PokemonGame />} />
                   </Routes>
                 </AnimatePresence>
               </main>

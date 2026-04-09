@@ -85,16 +85,16 @@ export const Compare = () => {
 
     return (
       <div className="flex-1 w-full flex flex-col items-center">
-         <div className="relative w-full max-w-sm mb-6">
+          <div className="relative w-full max-w-sm mb-6">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="h-5 w-5 text-slate-400" />
+              <Search className="h-5 w-5 text-muted-foreground" />
             </div>
             <input
               type="text"
               className={cn(
-                "block w-full pl-10 pr-24 py-3 border border-slate-200 dark:border-slate-700/50 rounded-xl leading-5",
-                "bg-white/70 dark:bg-slate-800/70 backdrop-blur-md shadow-sm",
-                "placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500 sm:text-sm text-slate-900 dark:text-white transition-colors"
+                "block w-full pl-10 pr-24 py-3 border border-border rounded-xl leading-5",
+                "bg-card/70 backdrop-blur-md shadow-sm",
+                "placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm text-foreground transition-colors"
               )}
               placeholder={`Enter Pokémon ${player} name/ID...`}
               value={input}
@@ -103,29 +103,29 @@ export const Compare = () => {
             />
             <button 
               onClick={() => handleSearch(player)}
-              className="absolute inset-y-1.5 right-1.5 px-3 bg-red-500 text-white rounded-lg text-sm font-bold shadow hover:bg-red-600 transition-colors"
+              className="absolute inset-y-1.5 right-1.5 px-3 bg-primary text-primary-foreground rounded-lg text-sm font-bold shadow hover:filter hover:brightness-110 transition-all font-black uppercase tracking-widest"
             >
               Search
             </button>
-         </div>
+          </div>
 
-         {loading && (
+          {loading && (
            <div className="h-[400px] flex items-center justify-center">
-              <Loader2 className="w-10 h-10 animate-spin text-red-500" />
+              <Loader2 className="w-10 h-10 animate-spin text-primary" />
            </div>
-         )}
+          )}
 
-         {error && !loading && (
-            <div className="w-full bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 p-4 rounded-2xl text-center font-semibold mt-4 border border-red-200 dark:border-red-900/50 shadow-sm">
-               {error}
-            </div>
-         )}
+          {error && !loading && (
+             <div className="w-full bg-destructive/10 text-destructive p-4 rounded-2xl text-center font-black uppercase tracking-tighter mt-4 border border-destructive/20 shadow-sm italic">
+                {error}
+             </div>
+          )}
 
-         {!loading && !error && data && (
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-sm bg-white/70 dark:bg-slate-800/70 backdrop-blur-xl border border-white/40 dark:border-slate-700/50 shadow-2xl p-6 rounded-[2rem] flex flex-col items-center relative overflow-hidden transition-all hover:shadow-red-500/10 group">
-                <div className={cn("absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-20 blur-2xl group-hover:opacity-40 transition-opacity", getTypeColor(data.types?.[0]?.type?.name || 'normal'))} />
-                <img src={data.sprites?.other?.['official-artwork']?.front_default || data.sprites?.front_default || '/placeholder.png'} alt={data.name} className="w-44 h-44 object-contain filter drop-shadow-2xl mb-2 relative z-10 group-hover:scale-110 transition-transform duration-500 ease-out" />
-                <h2 className="text-3xl font-black capitalize text-slate-900 dark:text-white mb-3 z-10 tracking-tight">{data.name}</h2>
+          {!loading && !error && data && (
+             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-sm bg-card/70 backdrop-blur-xl border border-border shadow-2xl p-6 rounded-[2rem] flex flex-col items-center relative overflow-hidden transition-all hover:shadow-primary/10 group">
+                 <div className={cn("absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-20 blur-2xl group-hover:opacity-40 transition-opacity", getTypeColor(data.types?.[0]?.type?.name || 'normal'))} />
+                 <img src={data.sprites?.other?.['official-artwork']?.front_default || data.sprites?.front_default || '/placeholder.png'} alt={data.name} className="w-44 h-44 object-contain filter drop-shadow-2xl mb-2 relative z-10 group-hover:scale-110 transition-transform duration-500 ease-out" />
+                 <h2 className="text-3xl font-black capitalize text-foreground mb-3 z-10 tracking-tight italic">{data.name}</h2>
                 <div className="flex gap-2 mb-8 relative z-10 justify-center flex-wrap">
                   {data.types?.map((t: any) => (
                     <span key={t.type?.name || 'unknown'} className={cn("px-4 py-1.5 rounded-full text-[11px] font-black text-white shadow-md capitalize tracking-widest", getTypeColor(t.type?.name || 'normal'))}>
@@ -134,50 +134,50 @@ export const Compare = () => {
                   ))}
                 </div>
 
-                <div className="w-full space-y-4 relative z-10">
-                   {data.stats?.map((s: any) => {
-                     let isStronger = false;
-                     let isWeaker = false;
-                     if (oppData) {
-                       const oppStat = oppData.stats?.find((os: any) => os.stat.name === s.stat.name)?.base_stat || 0;
-                       isStronger = s.base_stat > oppStat;
-                       isWeaker = s.base_stat < oppStat;
-                     }
-
-                     const maxVal = 255;
-                     const percent = Math.min(100, Math.round((s.base_stat / maxVal) * 100));
-
-                     return (
-                       <div key={s.stat.name} className="flex flex-col text-sm">
-                         <div className="flex justify-between mb-1">
-                           <span className="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest text-[10px]">{s.stat.name.replace('special-', 'sp.')}</span>
-                           <span className={cn("font-black", 
-                              isStronger ? "text-green-500" : isWeaker ? "text-red-500" : "text-slate-800 dark:text-slate-200"
-                           )}>
-                             {s.base_stat}
-                           </span>
-                         </div>
-                         <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-700/50 rounded-full overflow-hidden shadow-inner flex">
-                           <motion.div 
-                             initial={{ width: 0 }} animate={{ width: `${percent}%` }} transition={{ duration: 1, ease: "easeOut" }}
-                             className={cn("h-full rounded-full", isStronger ? "bg-green-500" : isWeaker ? "bg-red-500" : "bg-blue-500")} 
-                           />
-                         </div>
-                       </div>
-                     );
-                   })}
-                   <div className="pt-6 border-t-2 border-slate-200/50 dark:border-slate-700/50 mt-6 flex justify-between font-black text-xl items-center">
-                      <span className="text-slate-800 dark:text-slate-200 tracking-tight">TOTAL</span>
-                      <span className={cn(
-                        "px-4 py-1.5 rounded-xl border-2",
-                        !oppData ? "bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200" :
-                        (data.stats?.reduce((acc: number, s: any) => acc + s.base_stat, 0) > oppData.stats?.reduce((acc: number, os: any) => acc + os.base_stat, 0)) ? "bg-green-100 dark:bg-green-900/30 border-green-500 text-green-600" :
-                        (data.stats?.reduce((acc: number, s: any) => acc + s.base_stat, 0) < oppData.stats?.reduce((acc: number, os: any) => acc + os.base_stat, 0)) ? "bg-red-100 dark:bg-red-900/30 border-red-500 text-red-600" :
-                        "bg-blue-100 dark:bg-blue-900/30 border-blue-500 text-blue-600"
-                      )}>
-                        {data.stats?.reduce((acc: number, s: any) => acc + s.base_stat, 0) || 0}
-                      </span>
-                   </div>
+                 <div className="w-full space-y-4 relative z-10">
+                    {data.stats?.map((s: any) => {
+                      let isStronger = false;
+                      let isWeaker = false;
+                      if (oppData) {
+                        const oppStat = oppData.stats?.find((os: any) => os.stat.name === s.stat.name)?.base_stat || 0;
+                        isStronger = s.base_stat > oppStat;
+                        isWeaker = s.base_stat < oppStat;
+                      }
+ 
+                      const maxVal = 255;
+                      const percent = Math.min(100, Math.round((s.base_stat / maxVal) * 100));
+ 
+                      return (
+                        <div key={s.stat.name} className="flex flex-col text-sm">
+                          <div className="flex justify-between mb-1">
+                            <span className="font-black text-muted-foreground uppercase tracking-widest text-[10px] italic">{s.stat.name.replace('special-', 'sp.')}</span>
+                            <span className={cn("font-black text-lg", 
+                               isStronger ? "text-green-500" : isWeaker ? "text-destructive" : "text-foreground"
+                            )}>
+                              {s.base_stat}
+                            </span>
+                          </div>
+                          <div className="w-full h-2.5 bg-muted rounded-full overflow-hidden shadow-inner flex">
+                            <motion.div 
+                              initial={{ width: 0 }} animate={{ width: `${percent}%` }} transition={{ duration: 1, ease: "easeOut" }}
+                              className={cn("h-full rounded-full shadow-lg", isStronger ? "bg-green-500" : isWeaker ? "bg-destructive" : "bg-primary")} 
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                    <div className="pt-6 border-t border-border mt-6 flex justify-between font-black text-xl items-center">
+                       <span className="text-foreground tracking-tighter italic">TOTAL POWER</span>
+                       <span className={cn(
+                         "px-4 py-1.5 rounded-xl border-2 italic",
+                         !oppData ? "bg-muted border-border text-foreground" :
+                         (data.stats?.reduce((acc: number, s: any) => acc + s.base_stat, 0) > oppData.stats?.reduce((acc: number, os: any) => acc + os.base_stat, 0)) ? "bg-green-500/10 border-green-500 text-green-600 shadow-lg shadow-green-500/20" :
+                         (data.stats?.reduce((acc: number, s: any) => acc + s.base_stat, 0) < oppData.stats?.reduce((acc: number, os: any) => acc + os.base_stat, 0)) ? "bg-destructive/10 border-destructive text-destructive shadow-lg shadow-destructive/20" :
+                         "bg-primary/10 border-primary text-primary shadow-lg shadow-primary/20"
+                       )}>
+                         {data.stats?.reduce((acc: number, s: any) => acc + s.base_stat, 0) || 0}
+                       </span>
+                    </div>
                 </div>
             </motion.div>
          )}
@@ -198,10 +198,10 @@ export const Compare = () => {
       className="pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen"
     >
       <div className="text-center mb-16">
-        <h1 className="text-5xl font-black text-slate-900 dark:text-white mb-6 tracking-tight">
-          Battle <span className="text-red-500">Compare</span>
+        <h1 className="text-5xl font-black text-foreground mb-6 tracking-tight italic uppercase">
+          Battle <span className="text-primary">Compare</span>
         </h1>
-        <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto font-medium">
+        <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-medium italic">
           See who comes out on top! Enter two Pokémon names to flawlessly compare their base stats side-by-side.
         </p>
       </div>

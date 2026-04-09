@@ -36,10 +36,10 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({ name, url, id }) => {
 
   if (loading || !details) {
     return (
-      <div className="w-full h-64 rounded-xl bg-white/30 dark:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 p-4 animate-pulse">
-         <div className="w-full h-32 bg-slate-200/50 dark:bg-slate-700/50 rounded-lg mb-4"></div>
-         <div className="w-2/3 h-6 bg-slate-200/50 dark:bg-slate-700/50 rounded mb-2"></div>
-         <div className="w-1/3 h-4 bg-slate-200/50 dark:bg-slate-700/50 rounded"></div>
+      <div className="w-full h-80 rounded-[2.5rem] bg-muted animate-pulse flex flex-col items-center justify-center p-8">
+         <div className="w-32 h-32 bg-background/50 rounded-full mb-6"></div>
+         <div className="w-2/3 h-6 bg-background/50 rounded-lg mb-3"></div>
+         <div className="w-1/2 h-4 bg-background/50 rounded-lg"></div>
       </div>
     );
   }
@@ -47,65 +47,79 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({ name, url, id }) => {
   const pokemonId = details.id;
   const imageUrl = details.sprites?.other?.['official-artwork']?.front_default || details.sprites?.front_default || '/placeholder.png';
   const isFav = isFavorite(pokemonId);
+  const primaryType = details.types?.[0]?.type?.name || 'normal';
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.3 }}
-      className="relative group cursor-pointer h-full"
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      whileHover={{ y: -8, scale: 1.02 }}
+      transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+      className="relative group h-full"
     >
       <Link to={`/pokemon/${pokemonId}`} className="block h-full">
-        <div className="bg-white/70 dark:bg-slate-800/70 backdrop-blur-lg border border-white/30 dark:border-slate-700/50 shadow-lg rounded-2xl p-6 h-full flex flex-col items-center relative overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-slate-300/50 dark:hover:shadow-black/50">
-          <span className="absolute top-4 left-4 text-slate-400 dark:text-slate-500 font-bold text-lg z-10">
-            #{String(pokemonId).padStart(3, '0')}
+        <div className={cn(
+            "bg-card rounded-[2.5rem] p-8 h-full flex flex-col items-center relative overflow-hidden transition-all duration-500",
+            "border border-border",
+            "shadow-xl shadow-foreground/5 hover:shadow-2xl hover:shadow-primary/10"
+        )}>
+          {/* Background ID Flair */}
+          <span className="absolute -top-4 -right-2 text-8xl font-black text-muted transition-colors group-hover:text-primary/5 z-0">
+            {String(pokemonId).padStart(3, '0')}
           </span>
           
-          <div className="w-32 h-32 relative z-10 mb-4 transition-transform duration-300 group-hover:scale-110 flex-shrink-0">
+          <div className="relative z-10 w-full aspect-square mb-6 flex items-center justify-center">
+            <div className={cn(
+                "absolute inset-0 rounded-full opacity-10 blur-3xl transition-opacity group-hover:opacity-20",
+                getTypeColor(primaryType)
+            )} />
             <img 
               src={imageUrl} 
               alt={name} 
-              className="w-full h-full object-contain filter drop-shadow-md"
+              className="w-40 h-40 object-contain filter drop-shadow-2xl transition-transform duration-500 group-hover:scale-110"
               loading="lazy"
             />
           </div>
 
-          <h2 className="text-xl font-bold capitalize text-slate-800 dark:text-white mb-3 z-10">
-            {name}
-          </h2>
+          <div className="relative z-10 flex flex-col items-center flex-grow">
+            <p className="text-muted-foreground font-black text-xs uppercase tracking-[0.2em] mb-1">
+                #{String(pokemonId).padStart(3, '0')}
+            </p>
+            <h2 className="text-2xl font-black capitalize text-foreground mb-4 tracking-tight">
+              {name}
+            </h2>
 
-          <div className="flex gap-2 z-10 flex-wrap justify-center mt-auto">
-            {details.types?.map((t: any) => (
-              <span 
-                key={t.type?.name || 'unknown'} 
-                className={cn(
-                  "px-3 py-1 rounded-full text-xs font-semibold text-white capitalize shadow-sm",
-                  getTypeColor(t.type?.name || 'normal')
-                )}
-              >
-                {t.type?.name || 'Unknown'}
-              </span>
-            ))}
+            <div className="flex gap-2 flex-wrap justify-center mt-auto">
+              {details.types?.map((t: any) => (
+                <span 
+                  key={t.type?.name || 'unknown'} 
+                  className={cn(
+                    "px-4 py-1.5 rounded-full text-[10px] font-black text-white capitalize shadow-sm tracking-widest",
+                    getTypeColor(t.type?.name || 'normal')
+                  )}
+                >
+                  {t.type?.name || 'Unknown'}
+                </span>
+              ))}
+            </div>
           </div>
-          
-          {/* Subtle background flair based on first type */}
-          <div className={cn(
-            "absolute -bottom-10 -right-10 w-40 h-40 rounded-full opacity-10 blur-2xl",
-            getTypeColor(details.types?.[0]?.type?.name || 'normal')
-          )} />
         </div>
       </Link>
+      
       <button 
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
           toggleFavorite(pokemonId);
         }}
-        className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-700 transition-colors backdrop-blur-sm shadow-sm"
+        className={cn(
+            "absolute top-6 right-6 z-20 p-3 rounded-2xl transition-all duration-300",
+            "bg-card/80 backdrop-blur-md shadow-lg",
+            "hover:scale-110 active:scale-95 border border-border"
+        )}
         aria-label="Toggle Favorite"
       >
-        <Heart className={cn("w-5 h-5 transition-colors", isFav ? "fill-red-500 text-red-500" : "text-slate-400 hover:text-red-400")} />
+        <Heart className={cn("w-5 h-5 transition-colors", isFav ? "fill-primary text-primary" : "text-muted-foreground/40 hover:text-primary")} />
       </button>
     </motion.div>
   );
