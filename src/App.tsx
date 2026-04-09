@@ -5,6 +5,7 @@ import { Home } from './pages/Home';
 import { PokemonDetail } from './pages/PokemonDetail';
 import { Pokeballs } from './pages/Pokeballs';
 import { Favorites } from './pages/Favorites';
+import { EvolutionStones } from './pages/EvolutionStones';
 import { Compare } from './pages/Compare';
 import { SeasonsLeagues } from './pages/SeasonsLeagues';
 import { PokemonGame } from './pages/PokemonGame';
@@ -35,7 +36,8 @@ function App() {
                     <Route path="/favorites" element={<Favorites />} />
                     <Route path="/compare" element={<Compare />} />
                     <Route path="/seasons" element={<SeasonsLeagues />} />
-                    <Route path="/game" element={<PokemonGame />} />
+                    <Route path="/stones" element={<EvolutionStones />} />
+            <Route path="/game" element={<PokemonGame />} />
                   </Routes>
                 </AnimatePresence>
               </main>
