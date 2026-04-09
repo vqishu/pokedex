@@ -2,61 +2,61 @@
   {
     "id": 1,
     "name": "Fire Stone",
-    "effect": "A peculiar stone that can make certain species of Pokémon evolve. It has a fiery orange core. Examples: Evolves Vulpix into Ninetales, Growlithe into Arcanine, and Eevee into Flareon.",
+    "effect": "Evolves Fire-type Pokémon like Vulpix into Ninetales, Growlithe into Arcanine, and Eevee into Flareon.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/fire-stone.png"
   },
   {
     "id": 2,
     "name": "Water Stone",
-    "effect": "A peculiar stone that can make certain species of Pokémon evolve. It is the clear blue of a deep pool. Examples: Evolves Poliwhirl into Poliwrath, Shellder into Cloyster, and Eevee into Vaporeon.",
+    "effect": "Evolves Water-type Pokémon like Poliwhirl into Poliwrath, Shellder into Cloyster, and Eevee into Vaporeon.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/water-stone.png"
   },
   {
     "id": 3,
     "name": "Thunder Stone",
-    "effect": "A peculiar stone that can make certain species of Pokémon evolve. It has a distinct thunderbolt pattern. Examples: Evolves Pikachu into Raichu, Eevee into Jolteon, and Eelektrik into Eelektross.",
+    "effect": "Evolves Electric-type Pokémon like Pikachu into Raichu, Eevee into Jolteon, and Eelektrik into Eelektross.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/thunder-stone.png"
   },
   {
     "id": 4,
     "name": "Leaf Stone",
-    "effect": "A peculiar stone that can make certain species of Pokémon evolve. It has an unmistakable leaf pattern. Examples: Evolves Gloom into Vileplume, Weepinbell into Victreebel, and Nuzleaf into Shiftry.",
+    "effect": "Evolves Grass-type Pokémon like Gloom into Vileplume, Weepinbell into Victreebel, and Nuzleaf into Shiftry.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/leaf-stone.png"
   },
   {
     "id": 5,
     "name": "Moon Stone",
-    "effect": "A peculiar stone that can make certain species of Pokémon evolve. It is as black as the night sky. Examples: Evolves Nidorina into Nidoqueen, Clefairy into Clefable, and Jigglypuff into Wigglytuff.",
+    "effect": "Evolves Pokémon like Nidorino into Nidoking, Clefairy into Clefable, and Jigglypuff into Wigglytuff.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/moon-stone.png"
   },
   {
     "id": 6,
     "name": "Sun Stone",
-    "effect": "A peculiar stone that can make certain species of Pokémon evolve. It is as red as the evening sun. Examples: Evolves Gloom into Bellossom, Sunkern into Sunflora, and Cottonee into Whimsicott.",
+    "effect": "Evolves Pokémon like Gloom into Bellossom, Sunkern into Sunflora, and Cottonee into Whimsicott.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sun-stone.png"
   },
   {
     "id": 7,
     "name": "Shiny Stone",
-    "effect": "A peculiar stone that can make certain species of Pokémon evolve. It shines with a dazzling light. Examples: Evolves Togetic into Togekiss, Roselia into Roserade, and Minccino into Cinccino.",
+    "effect": "Evolves Pokémon like Togetic into Togekiss, Roselia into Roserade, and Minccino into Cinccino.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/shiny-stone.png"
   },
   {
     "id": 8,
     "name": "Dusk Stone",
-    "effect": "A peculiar stone that can make certain species of Pokémon evolve. It is as dark as a moonless night. Examples: Evolves Murkrow into Honchkrow, Misdreavus into Mismagius, and Lampent into Chandelure.",
+    "effect": "Evolves Ghost- and Dark-types like Murkrow into Honchkrow, Misdreavus into Mismagius, and Lampent into Chandelure.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dusk-stone.png"
   },
   {
     "id": 9,
     "name": "Dawn Stone",
-    "effect": "A peculiar stone that can make certain species of Pokémon evolve. It sparkles like a glittering eye. Examples: Evolves Male Kirlia into Gallade and Female Snorunt into Froslass.",
+    "effect": "Evolves Male Kirlia into Gallade and Female Snorunt into Froslass.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dawn-stone.png"
   },
   {
     "id": 10,
     "name": "Ice Stone",
-    "effect": "A peculiar stone that can make certain species of Pokémon evolve. It has a snowflake-like pattern. Examples: Evolves Alolan Vulpix into Alolan Ninetales and Galarian Darumaka into Galarian Darmanitan.",
+    "effect": "Evolves Pokémon like Alolan Vulpix into Alolan Ninetales and Galarian Darumaka into Galarian Darmanitan.",
     "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ice-stone.png"
   }
 ]
