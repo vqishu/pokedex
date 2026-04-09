@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "name": "Poké Ball",
+    "type": "Standard",
+    "effect": "A device for catching wild Pokémon. It's thrown like a ball at a Pokémon, comfortably encapsulating its target.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png"
+  },
+  {
+    "id": 2,
+    "name": "Great Ball",
+    "type": "Standard",
+    "effect": "A good, high-performance Poké Ball that provides a higher Pokémon catch rate than a standard Poké Ball.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png"
+  },
+  {
+    "id": 3,
+    "name": "Ultra Ball",
+    "type": "Standard",
+    "effect": "An ultra-high-performance Poké Ball that provides a higher success rate for catching Pokémon than a Great Ball.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ultra-ball.png"
+  },
+  {
+    "id": 4,
+    "name": "Master Ball",
+    "type": "Ultimate",
+    "effect": "The best Poké Ball with the ultimate level of performance. With it, you will catch any wild Pokémon without fail.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png"
+  },
+  {
+    "id": 5,
+    "name": "Premier Ball",
+    "type": "Special",
+    "effect": "A somewhat rare Poké Ball that was made as a commemorative item used to celebrate an event of some sort.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/premier-ball.png"
+  },
+  {
+    "id": 6,
+    "name": "Quick Ball",
+    "type": "Special",
+    "effect": "A somewhat different Poké Ball that has a more successful catch rate if used at the start of a wild encounter.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/quick-ball.png"
+  },
+  {
+    "id": 7,
+    "name": "Dusk Ball",
+    "type": "Special",
+    "effect": "A somewhat different Poké Ball that makes it easier to catch wild Pokémon at night or in dark places like caves.",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dusk-ball.png"
+  }
+]
